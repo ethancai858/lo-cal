@@ -348,6 +348,14 @@ type = "jsonld"
 url = "https://sf.funcheap.com/region/berkeley/"
 city = "Berkeley"
 
+# Standalone event sites: on no platform we scrape, so only their own .ics reaches us.
+
+[[feeds.list]]
+name = "Model Genealogy Hackathon"
+type = "ics"
+url = "https://llmgenealogy.com/assets/save-the-date.ics"
+city = "Berkeley"  # "Constellation 6E": Constellation, 2150 Shattuck Ave
+
 # --- Student org Google Calendars (public ones linked from CalLink, checked 2026-10-28) ---
 
 [[feeds.list]]
