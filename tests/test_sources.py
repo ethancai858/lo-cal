@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 import pytest
 
 from scraper.schema_org import events_from_html
-from scraper.sources import berkeley_calendar, feeds, luma, partiful
+from scraper.sources import aisafety, berkeley_calendar, feeds, luma, partiful
 
 FIX = Path(__file__).parent / "fixtures"
 PT = ZoneInfo("America/Los_Angeles")
@@ -138,3 +138,21 @@ def test_fullcalendar_reads_utc_start_and_naive_pacific_end():
     assert e.title == "Depth-Optimal Quantum Compilation"
     assert e.end - e.start == timedelta(hours=2)
     assert e.url == "https://simons.berkeley.edu/events/depth"
+
+
+def test_aisafety_keeps_bay_area_in_person_listings_as_all_day_events():
+    # Captured 2026-12-02; the event list is split across two flight scripts, as on the page.
+    events = aisafety.parse_page((FIX / "aisafety_events.html").read_text())
+    by_title = {e.title: e for e in events}
+
+    # The online webinar and the London symposium are left out.
+    assert sorted(by_title) == ["AI Safety Career Fair & Founders Summit 2.0",
+                                "EA Global: San Francisco 2027", "Model Genealogy Hackathon",
+                                "The Commons Problem – Playtest 4"]
+    hackathon = by_title["Model Genealogy Hackathon"]
+    assert hackathon.all_day and hackathon.start == datetime(2026, 12, 5, tzinfo=PT)
+    assert hackathon.end == datetime(2026, 12, 6, tzinfo=PT)
+    assert (hackathon.city, hackathon.host, hackathon.free) == ("Berkeley", "Constellation", True)
+    assert hackathon.url == "https://llmgenealogy.com/" and hackathon.tags == ["Hackathon"]
+    eag = by_title["EA Global: San Francisco 2027"]
+    assert eag.free is False and eag.end == datetime(2027, 3, 22, tzinfo=PT)

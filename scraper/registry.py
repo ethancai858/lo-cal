@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from types import ModuleType
 
 from .sources import (
+    aisafety,
     berkeley_calendar,
     big_shows,
     cerebral_valley,
@@ -36,6 +37,7 @@ SOURCES = {
     "email": Source("Mailing lists", email_inbox, 3),
     "slack": Source("Slack", slack, 3),
     "hackathons": Source("Hackathons", hackathons, 24),
+    "aisafety": Source("AI Safety Events", aisafety, 12),
     "venues": Source("Music & venues", venues, 12),
     "big_shows": Source("Big shows", big_shows, 12),
     "instagram": Source("Instagram", instagram, 24),
