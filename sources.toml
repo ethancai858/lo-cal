@@ -84,7 +84,7 @@ days_ahead = 21
 
 [feeds]
 # Calendars in standard formats. Each [[feeds.list]] entry:
-#   type    = ics | rss | jsonld | tribe | localist | fullcalendar
+#   type    = ics | rss | jsonld | tribe | localist | fullcalendar | page
 #   campus  = true for department calendars whose events never mention a city
 #   city    = the city to assume for a venue's calendar that never names it
 #   match   = regex an event's title/venue must match (e.g. only home games)
@@ -320,6 +320,16 @@ url = "https://www.berkeleyhillel.org/wp-json/tribe/events/v1/events"
 city = "Berkeley"
 max_repeats = 11  # keeps Shabbat dinners, drops the weekly drop-in snacks
 exclude = "^Hillel Student Board Meetings"
+
+# --- Program pages that give dates only in their text (type "page", checked 2026-12-05) ---
+# No calendar or event data: each heading's section is read like an announcement. Worth an
+# entry only when the page lists something no calendar above has.
+
+[[feeds.list]]
+name = "SCET Collider Cup"  # the At Large Bid pre-event is only on this page
+type = "page"
+url = "https://scet.berkeley.edu/students/collider-cup"
+campus = true
 
 # --- City and community ---
 

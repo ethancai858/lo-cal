@@ -44,7 +44,8 @@ CAMPUS_PLACES = re.compile(
     r"o'brien|giannini|mulford|koshland|campbell|anthony hall|i-house|international house|"
     r"golden bear|upper sproul|lower sproul|rsf|recreational sports facility|"
     r"berkeley way west|bww|blum hall|genetics and plant biology|gpb|social sciences building|"
-    r"boalt|law building|sather gate|the glade|faculty glade|unit [1-3]|clark kerr|foothill)\b",
+    r"boalt|law building|sather gate|the glade|faculty glade|unit [1-3]|clark kerr|foothill|"
+    r"grimes(?=\s+(?:engineering|\d{2,4}\b)))\b",
     re.IGNORECASE)
 PLACE_TAIL = re.compile(
     r"(?:\s+(?:Hall|Library|Ballroom|Auditorium|Center|Building|House|Plaza|Commons|Lounge|"

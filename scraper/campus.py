@@ -48,7 +48,7 @@ _UNIQUE = (r"dwinelle|etcheverry|sutardja dai|pimentel|zellerbach|moffitt|eshlem
 _SHARED = (r"soda|cory|wheeler|evans|tolman|barrows|lewis|campbell|morrison|hertz|chou|cheit|"
            r"birge|le ?conte|mccone|hesse|davis|bechtel|mclaughlin|o'brien|jacobs|gilman|minor|"
            r"warren|wellman|morgan|moses|stephens|durant|philosophy|tan|simon|blum|sproul|hearst|"
-           r"kerr|lipman|stanley|physics|gateway|hfa|ssb|ga")
+           r"kerr|lipman|stanley|physics|gateway|hfa|ssb|ga|grimes")
 _STREET = r"(?!\s+(?:st|street|ave|avenue|way|blvd|rd|road|dr|drive)\b)"
 CAMPUS_BUILDING = re.compile(
     rf"\b(?:{_UNIQUE})\b"
