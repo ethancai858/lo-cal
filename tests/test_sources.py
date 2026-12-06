@@ -1,7 +1,7 @@
 """Parsers against trimmed copies of real responses captured 2026-10-27."""
 
 import json
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -106,6 +106,30 @@ def test_campus_calendar_drops_away_games_but_keeps_home_games():
 
     assert berkeley_calendar.parse_item(away) is None
     assert berkeley_calendar.parse_item(home) is not None
+
+
+def test_campus_calendar_lists_a_multi_day_event_once_not_again_at_midnight(monkeypatch):
+    # Captured 2026-12-05: the API repeats a timed two-day event on its second day, starting
+    # at midnight under the same id. All-day events repeat daily under one id too, and stay.
+    day1, day2 = date.today(), date.today() + timedelta(days=1)
+    showcase = _livewhale(id=337532, title="Jacobs Winter Design Showcase 2026",
+                          date_iso=f"{day1}T12:00:00-08:00", date2_iso=f"{day2}T17:30:00-08:00")
+    rrr = _livewhale(id=338944, title="Reading/Review/Recitation Week", is_all_day=1,
+                     date2_iso=None)
+    by_day = {
+        day1: [showcase, {**rrr, "date_iso": f"{day1}T00:00:00-08:00"}],
+        day2: [{**showcase, "date_iso": f"{day2}T00:00:00-08:00", "is_all_day": False},
+               {**rrr, "date_iso": f"{day2}T00:00:00-08:00"}],
+    }
+    monkeypatch.setattr(berkeley_calendar, "get_json", lambda url, page: {
+        "data": by_day.get(date.fromisoformat(url.split("/start_date/")[1][:10]), [])})
+
+    events = berkeley_calendar.fetch({"days_ahead": 2}, None)
+
+    assert sorted((e.title, e.start.day) for e in events) == sorted([
+        ("Jacobs Winter Design Showcase 2026", day1.day),
+        ("Reading/Review/Recitation Week", day1.day),
+        ("Reading/Review/Recitation Week", day2.day)])
 
 
 def test_ics_feed_expands_weekly_club_meeting():

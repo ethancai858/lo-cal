@@ -56,7 +56,7 @@ def parse_item(it: dict) -> Event | None:
 
 
 def fetch(cfg: dict, ctx: Context) -> list[Event]:
-    events = []
+    events, seen = [], set()
     today = date.today()
     for i in range(cfg.get("days_ahead", 21)):
         d = today + timedelta(days=i)
@@ -67,6 +67,11 @@ def fetch(cfg: dict, ctx: Context) -> list[Event]:
             data = get_json(url, page=page)
             pages = data.get("meta", {}).get("total_pages") or 1
             for it in data.get("data", []):
+                # A timed event spanning days comes back on each later day under the same id,
+                # starting at midnight; all-day events repeat the same way but belong on each day.
+                if it.get("id") in seen and not it.get("is_all_day"):
+                    continue
+                seen.add(it.get("id"))
                 if (e := parse_item(it)) and e.start.date() == d:
                     events.append(e)
             page += 1
