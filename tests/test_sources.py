@@ -7,8 +7,6 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from scraper import links
-from scraper.models import Event
 from scraper.schema_org import events_from_html
 from scraper.sources import aisafety, berkeley_calendar, feeds, luma, partiful
 
@@ -164,26 +162,6 @@ def test_fullcalendar_reads_utc_start_and_naive_pacific_end():
     assert e.title == "Depth-Optimal Quantum Compilation"
     assert e.end - e.start == timedelta(hours=2)
     assert e.url == "https://simons.berkeley.edu/events/depth"
-
-
-def test_page_feed_reads_dated_sections_of_a_program_page(monkeypatch):
-    # Captured 2026-12-05: the At Large Bid is only in the page's prose; the Cup itself links
-    # to Luma, whose record stands in for the page's own copy and its schedule's 1 pm line.
-    cup = Event(title="UC Berkeley SCET Collider Cup XIX + SCET Expo", source="luma",
-                start=datetime(2026, 12, 11, 13, tzinfo=PT), url="https://luma.com/up9km2vj")
-    monkeypatch.setattr(links, "resolve", lambda url, source: [cup] if "up9km2vj" in url else [])
-
-    events = feeds.parse_page((FIX / "page_scet_collider_cup.html").read_text(),
-                              "https://scet.berkeley.edu/students/collider-cup", "SCET",
-                              now=datetime(2026, 12, 5, 12, tzinfo=PT))
-
-    assert [(e.title, e.start) for e in events] == [
-        ("UC Berkeley SCET Collider Cup XIX + SCET Expo", datetime(2026, 12, 11, 13, tzinfo=PT)),
-        ("Collider Cup XIX: At Large Bid", datetime(2026, 12, 9, 15, tzinfo=PT))]
-    bid = events[1]
-    assert (bid.end, bid.venue, bid.city) == (datetime(2026, 12, 9, 16, tzinfo=PT),
-                                              "Grimes 304", "Berkeley")
-    assert bid.url == "https://scet.berkeley.edu/students/collider-cup"
 
 
 def test_aisafety_keeps_bay_area_in_person_listings_as_all_day_events():

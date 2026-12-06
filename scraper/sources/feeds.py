@@ -5,15 +5,12 @@
 - rss: an announcements feed (newsletter archive, blog); items are read with the free
   text parser, so only posts that name a date and time become events.
 - jsonld: any page that embeds schema.org Event data (most venue and ticketing sites).
-- page: a page with no feed or event data that names dates in its text (a program page's
-  schedule); read section by section with the free text parser, like rss.
 - tribe: WordPress sites running The Events Calendar (/wp-json/tribe/events/v1/events).
 - localist: Localist calendars (/api/2/events).
 - fullcalendar: FullCalendar JSON endpoints (a list of {title, start, end, url}).
 
 A feed that fails is reported as a warning; the others still count."""
 
-import html
 import re
 from collections import Counter
 from datetime import UTC, date, datetime, timedelta
@@ -161,48 +158,12 @@ def parse_fullcalendar(items: list, base_url: str, host: str) -> list[Event]:
     return events
 
 
-HEADING = re.compile(r"<h([1-3])\b[^>]*>(.*?)</h\1>", re.IGNORECASE | re.DOTALL)
-BLOCK_TAG = re.compile(r"</?(?:p|div|section|article|li|ul|ol|tr|td|dd|dt|dl|table|span|br)\b[^>]*>",
-                       re.IGNORECASE)
-
-
-def _page_text(fragment: str) -> str:
-    """HTML -> text with a blank line between elements, so the parser sees paragraphs.
-    Link targets are appended: an RSVP button often hides the event's Luma link."""
-    hrefs = " ".join(html.unescape(h) for h in re.findall(r'href="(https?://[^"]+)"', fragment))
-    text = html.unescape(re.sub(r"<[^>]+>", " ", BLOCK_TAG.sub("\n\n", fragment)))
-    text = re.sub(r"\n\s*\n\s*", "\n\n", re.sub(r"[ \t]+", " ", text)).strip()
-    return f"{text}\n\n{hrefs}" if hrefs else text
-
-
-def parse_page(page: str, url: str, host: str, now: datetime) -> list[Event]:
-    """A page with no feed that states its dates in prose, such as a program page's schedule.
-    Each h1-h3 section is read like an announcement, titled by its heading."""
-    page = re.sub(r"<(script|style|nav|header|footer)\b.*?</\1>", "", page,
-                  flags=re.IGNORECASE | re.DOTALL)
-    parts = HEADING.split(page)
-    events, name = [], None
-    for level, heading, body in zip(parts[1::3], parts[2::3], parts[3::3], strict=True):
-        heading = clean_text(heading, 120)
-        if level == "1":
-            name = heading
-        title = f"{name}: {heading}" if name and level != "1" else heading
-        for e in events_from_message(f"{heading}\n\n{_page_text(body)}", now, "feeds",
-                                     subject=title, host=host, url=url):
-            # A schedule section repeats a time the page already gave the event.
-            if not any(e.start == seen.start for seen in events):
-                events.append(e)
-    return events
-
-
 def fetch_feed(feed: dict, days_ahead: int, now: datetime) -> list[Event]:
     kind, url, host = feed.get("type", "ics"), feed["url"], feed["name"]
     if kind == "ics":
         return parse_ics(get_text(url, conditional=True), host, days_ahead, now)
     if kind == "rss":
         return parse_rss(get_text(url, conditional=True), host)
-    if kind == "page":
-        return parse_page(get_text(url), url, host, now)
     if kind == "jsonld":
         events = events_from_html(get_text(url), "feeds")
         for e in events:
