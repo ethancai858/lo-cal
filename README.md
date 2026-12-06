@@ -60,8 +60,11 @@ Each event also says how to get in when anyone says: Luma's RSVP, host approval,
 price, Partiful's RSVP or tickets, the campus calendar's cost, and wording in the description
 (registration required, 21+, Berkeley students only, bring your Cal ID, ...).
 
-The same event reached from several places is merged into one record. The structured
-platform listing wins, and the card shows every source it came from.
+The same event reached from several places is merged into one record. Two listings match when
+they start at the same minute and their titles agree, their organizer agrees (one's host is the
+other's host or is named in its title), or one's text names the other's title; two listings at
+venues with no name in common never merge. The structured platform listing wins, and the card
+shows every source it came from.
 
 ## How it stays running
 

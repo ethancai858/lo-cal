@@ -281,3 +281,84 @@ def test_city_and_date_tails_are_cut_from_titles(raw, clean):
 def test_a_description_that_is_only_a_link_is_dropped():
     [e] = build([ev("Run club", description="Member Login: www.members.marinarunclub.com")], 30, NOW)
     assert e.description == ""
+
+
+# Listings from 2026-12 that one source titled its own way: the organizer, the venue and the
+# time agree, and so do enough words, or one listing's text names the other.
+JACOBS_LUMA = {"title": "Jacobs Institute 2026 Winter Design Showcase", "source": "luma",
+                   "host": "Jacobs Institute for Design Innovation",
+                   "venue": "Jacobs Institute for Design Innovation", "url": "https://luma.com/vgqsjfib",
+                   "end": SIX_PM + timedelta(hours=29, minutes=30)}
+JACOBS_POST = {"title": "Jacobs Showcase", "source": "instagram", "host": "Jacobs Institute",
+                   "url": "https://www.instagram.com/p/DgizwRykrza/"}
+JACOBS_POST_2 = {"title": "Jacobs Design Showcase", "source": "instagram", "host": "Jacobs Institute",
+                     "venue": "Jacobs Hall", "url": "https://www.instagram.com/p/DgbZBfyG6Ok/"}
+MTM_CAMPUS = {"title": "MTM 2026 Capstone Showcase", "source": "berkeley_calendar",
+                  "host": "Master of Translational Medicine", "venue": "Stanley Hall, University Drive",
+                  "end": SIX_PM + timedelta(hours=2)}
+MTM_BEGIN = {"title": "Master of Translational Medicine Winter Capstone Showcase",
+                 "source": "feeds", "host": "BEGIN (Berkeley innovation & entrepreneurship)",
+                 "venue": "Stanley Hall", "end": SIX_PM + timedelta(hours=2)}
+QARC_FEED = {"title": "QARC QTBIPOC Community Dinner", "source": "feeds",
+                 "host": "Queer Alliance & Resource Center", "end": SIX_PM + timedelta(hours=2),
+                 "venue": "Queer Alliance Resource Center (QARC), Hearst Field Annex"}
+QARC_POST = {"title": "Queer Alliance Resource Center (QARC) event", "source": "instagram",
+                 "host": "Queer Alliance Resource Center (QARC)", "venue": "QARC",
+                 "end": SIX_PM + timedelta(hours=2)}
+MDES_LUMA = {"title": "Berkeley Master of Design 2026 Graduate Exhibition", "source": "luma",
+                 "host": "Berkeley Master of Design (MDes)", "url": "https://luma.com/jcpuc3tp",
+                 "venue": "Jacobs Institute for Design Innovation"}
+MDES_POST = {"title": "50 Designers, 2 Floors, 1 Night", "source": "instagram", "host": "berkeleymdes",
+                 "venue": "Jacobs Hall", "url": "https://www.instagram.com/p/DgflgbjBa2a/",
+                 "description": "50 Designers, 2 Floors, 1 Night ✨ The 2026 Berkeley Master of "
+                             "Design Graduate Exhibition is Friday, December 11th, from 4–7 PM."}
+
+
+@pytest.mark.parametrize("listings", [
+    [JACOBS_LUMA, JACOBS_POST, JACOBS_POST_2],
+    [JACOBS_POST, JACOBS_POST_2, JACOBS_LUMA],
+    [MTM_CAMPUS, MTM_BEGIN],
+    [QARC_FEED, QARC_POST],
+    [MDES_POST, MDES_LUMA],
+], ids=["jacobs", "jacobs-posts-first", "mtm", "qarc", "mdes"])
+def test_one_event_titled_differently_by_each_source_is_merged(listings):
+    events = build([ev(start=SIX_PM, **kw) for kw in listings], 30, NOW)
+
+    assert len(events) == 1
+
+
+def test_same_slot_events_by_different_hosts_or_at_different_venues_stay_separate():
+    events = [
+        ev("Holiday Party", SIX_PM, source="instagram", host="Berkeley Institute",
+           venue="Berkeley Institute, 2134 Allston Way", url="https://www.instagram.com/p/Dgaz"),
+        ev("Holiday Party", SIX_PM, source="luma", host="Scenic Routes Events",
+           venue="Scenic Routes Community Bicycle Center", url="https://luma.com/tghtrm48"),
+        ev("Teen Hangout @Claremont", SIX_PM, source="feeds", host="Berkeley Public Library",
+           venue="Claremont Branch"),
+        ev("Teen Hangout @North", SIX_PM, source="instagram", host="Berkeley Public Library",
+           venue="North Branch"),
+    ]
+
+    assert len(build(events, 30, NOW)) == 4
+
+
+def test_a_source_reached_through_a_link_is_named_once():
+    # links.resolve marks a fetched Luma event as also seen on the page that linked to it.
+    luma = ev("Model Genealogy Hackathon", SIX_PM, also_on=["aisafety"],
+              url="https://luma.com/genealogy")
+    listing = ev("Model Genealogy Hackathon", SIX_PM, source="aisafety",
+                 url="https://llmgenealogy.com/")
+
+    [merged] = build([luma, listing], 30, NOW)
+
+    assert merged.also_on == ["aisafety"]
+
+
+def test_an_address_and_a_venue_name_are_not_two_places():
+    campus = ev("Gallery Tour | Nancy Lee Katz: A Private Pantheon", SIX_PM,
+                source="berkeley_calendar", venue="2121 Allston Way, Berkeley, CA")
+    magnes = ev("Gallery Tour | Nancy Lee Katz: A Private Pantheon", SIX_PM, source="feeds",
+                venue="Magnes Collection of Jewish Art and Life", url="https://magnes.test/tour")
+
+    assert len(build([campus, magnes], 30, NOW)) == 1
+
