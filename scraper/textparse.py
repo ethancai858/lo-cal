@@ -30,6 +30,7 @@ TIME_RANGE = re.compile(
     r"(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)", re.IGNORECASE)
 TIME_SINGLE = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)", re.IGNORECASE)
 TIME_NOON = re.compile(r"\b(noon|midnight)\b", re.IGNORECASE)
+CLOCK_WORD = {"noon": "12 pm", "midnight": "12 am"}
 
 LOCATION_LABEL = re.compile(r"\b(?:location|where|place|venue|room)\s*[:\-–]\s*([^\n]{3,80})",
                             re.IGNORECASE)
@@ -118,6 +119,8 @@ def _clock(h: str, mnt: str | None, ampm: str | None, fallback: str | None = Non
 
 
 def find_times(text: str) -> tuple[time | None, time | None]:
+    # "noon - 1:30 PM" is a range like "12 pm - 1:30 PM", not a 1:30 start.
+    text = TIME_NOON.sub(lambda m: CLOCK_WORD[m.group(1).lower()], text)
     if m := TIME_RANGE.search(text):
         end = _clock(m.group(4), m.group(5), m.group(6))
         start = _clock(m.group(1), m.group(2), m.group(3), fallback=m.group(6))
@@ -127,8 +130,6 @@ def find_times(text: str) -> tuple[time | None, time | None]:
         return start, end
     if m := TIME_SINGLE.search(text):
         return _clock(m.group(1), m.group(2), m.group(3)), None
-    if m := TIME_NOON.search(text):
-        return (time(12) if m.group(1).lower() == "noon" else time(0)), None
     return None, None
 
 

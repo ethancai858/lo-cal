@@ -156,3 +156,12 @@ def test_a_street_sharing_a_building_name_is_not_campus():
                              TUESDAY, "instagram")
 
     assert (e.venue, e.lat) == ("2400 Hearst Ave", None)
+
+
+def test_a_range_from_noon_starts_at_noon():
+    # Captions from 2026-12: "noon - 1:30 PM" was read as starting at 1:30.
+    [e] = parse_announcement("Jacobs Showcase on Monday, November 2nd at noon - 1:30 PM",
+                             TUESDAY, "instagram")
+
+    assert e.start == datetime(2026, 11, 2, 12, 0, tzinfo=PT)
+    assert e.end == datetime(2026, 11, 2, 13, 30, tzinfo=PT)
