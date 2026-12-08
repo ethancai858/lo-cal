@@ -5,22 +5,22 @@ list: talks, hackathons, parties, club meetings, free food. A scraper pulls from
 merges duplicates, tags each event by topic and area, and publishes one JSON file. A static
 page lets students filter it.
 
-Live: https://vitgruib.github.io/lo-cal/
+Live: https://ethancai858.github.io/lo-cal/
 
-Open data: the whole list is one public file, [`data/events.json`](https://vitgruib.github.io/lo-cal/data/events.json), free to read or scrape.
+Open data: the whole list is one public file, [`data/events.json`](https://ethancai858.github.io/lo-cal/data/events.json), free to read or scrape.
 
 Topic tags, regions, Free and Getting in come from deterministic keyword rules: useful for filtering, not ground truth.
 
 ## Core tenets
 
 - **Open source, open data.** Every scraper, rule and source is in this repo. Every event is in
-  one public file, [`events.json`](https://vitgruib.github.io/lo-cal/data/events.json), with no
+  one public file, [`events.json`](https://ethancai858.github.io/lo-cal/data/events.json), with no
   key and no login: read it, scrape it, mirror it or build on it.
-- **Transparent.** The [About page](https://vitgruib.github.io/lo-cal/about.html) lists every
+- **Transparent.** The [About page](https://ethancai858.github.io/lo-cal/about.html) lists every
   source and every tagging rule. Each event card shows every place it came from, and events are
   sorted by time only, with no ranking or promoted listings.
 - **Made for LLMs.** Anyone can ask their own ChatGPT or Claude "what's on at Berkeley tonight?"
-  and get real listings: [`llms.txt`](https://vitgruib.github.io/lo-cal/llms.txt), plain-text
+  and get real listings: [`llms.txt`](https://ethancai858.github.io/lo-cal/llms.txt), plain-text
   and JSON slices by day and topic, and an [MCP server](mcp-server/). Tagging uses fixed keyword
   rules, not an LLM, so it is cheap, repeatable and checkable.
 - **Collaborative.** Anyone can suggest a calendar, add or report an event through one Google
@@ -145,4 +145,4 @@ for developers' own bug and feature work.
 
 ## Credits
 
-Collaborators: [JoshLee08](https://github.com/JoshLee08) and [vitgruib](https://github.com/vitgruib).
+Collaborators: [JoshLee08](https://github.com/JoshLee08) and [ethancai858](https://github.com/ethancai858).

@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lo-Cal · Use it with AI</title>
   <meta name="description" content="Ask ChatGPT, Claude or any assistant about Berkeley events, connect Lo-Cal to your AI as a tool, or have a personal agent text you what's on.">
-  <link rel="canonical" href="https://vitgruib.github.io/lo-cal/ai.html">
+  <link rel="canonical" href="https://ethancai858.github.io/lo-cal/ai.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lo-Cal">
   <meta property="og:title" content="Lo-Cal · Use it with AI">
   <meta property="og:description" content="Ask ChatGPT, Claude or any assistant about Berkeley events, connect Lo-Cal to your AI as a tool, or have a personal agent text you what's on.">
-  <meta property="og:url" content="https://vitgruib.github.io/lo-cal/ai.html">
-  <meta property="og:image" content="https://vitgruib.github.io/lo-cal/og.png">
+  <meta property="og:url" content="https://ethancai858.github.io/lo-cal/ai.html">
+  <meta property="og:image" content="https://ethancai858.github.io/lo-cal/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -46,36 +46,36 @@
 
     <h2 id="ask">1. Ask in one click</h2>
     <p>Opens your assistant with the question ready and Lo-Cal's data linked:
-      <a href="https://chatgpt.com/?q=Read%20https%3A//vitgruib.github.io/lo-cal/llms.txt%20and%20tell%20me%20what%27s%20happening%20around%20Berkeley%20today." target="_blank" rel="noopener">ChatGPT</a>,
-      <a href="https://claude.ai/new?q=Read%20https%3A//vitgruib.github.io/lo-cal/llms.txt%20and%20tell%20me%20what%27s%20happening%20around%20Berkeley%20today." target="_blank" rel="noopener">Claude</a>,
-      <a href="https://www.perplexity.ai/search?q=Read%20https%3A//vitgruib.github.io/lo-cal/llms.txt%20and%20tell%20me%20what%27s%20happening%20around%20Berkeley%20today." target="_blank" rel="noopener">Perplexity</a>.
+      <a href="https://chatgpt.com/?q=Read%20https%3A//ethancai858.github.io/lo-cal/llms.txt%20and%20tell%20me%20what%27s%20happening%20around%20Berkeley%20today." target="_blank" rel="noopener">ChatGPT</a>,
+      <a href="https://claude.ai/new?q=Read%20https%3A//ethancai858.github.io/lo-cal/llms.txt%20and%20tell%20me%20what%27s%20happening%20around%20Berkeley%20today." target="_blank" rel="noopener">Claude</a>,
+      <a href="https://www.perplexity.ai/search?q=Read%20https%3A//ethancai858.github.io/lo-cal/llms.txt%20and%20tell%20me%20what%27s%20happening%20around%20Berkeley%20today." target="_blank" rel="noopener">Perplexity</a>.
       For anything else, paste this link and ask "what's on tonight?":</p>
-    <pre>https://vitgruib.github.io/lo-cal/llms.txt</pre>
+    <pre>https://ethancai858.github.io/lo-cal/llms.txt</pre>
 
     <h2 id="mcp">2. Add it as a tool (MCP)</h2>
     <p>Apps that support MCP servers can search Lo-Cal directly by date, topic, area and free food,
       instead of reading files. Needs <a href="https://docs.astral.sh/uv/">uv</a>; nothing else to
       install and no account.</p>
     <h3>Claude Code</h3>
-    <pre>claude mcp add lo-cal -- uvx --from "git+https://github.com/vitgruib/lo-cal#subdirectory=mcp-server" lo-cal-mcp</pre>
+    <pre>claude mcp add lo-cal -- uvx --from "git+https://github.com/ethancai858/lo-cal#subdirectory=mcp-server" lo-cal-mcp</pre>
     <h3>Claude Desktop, Cursor, LM Studio, Windsurf and other MCP apps</h3>
     <p>Add this to the app's MCP settings file (Claude Desktop: Settings → Developer → Edit Config):</p>
     <pre>{
   "mcpServers": {
     "lo-cal": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/vitgruib/lo-cal#subdirectory=mcp-server", "lo-cal-mcp"]
+      "args": ["--from", "git+https://github.com/ethancai858/lo-cal#subdirectory=mcp-server", "lo-cal-mcp"]
     }
   }
 }</pre>
     <p>It gives two tools: <code>search_events</code> and <code>get_event</code>. Small models
-      handle it well: we test it with Claude Haiku. <a href="https://github.com/vitgruib/lo-cal/tree/main/mcp-server">Source</a>.</p>
+      handle it well: we test it with Claude Haiku. <a href="https://github.com/ethancai858/lo-cal/tree/main/mcp-server">Source</a>.</p>
 
     <h2 id="agents">3. Let a personal agent tell you</h2>
     <p>Personal agents like <b>Instinct</b> (which you text over iMessage or WhatsApp),
       <b>OpenClaw</b> or <b>Hermes</b>, and scheduled tasks in ChatGPT or Claude, can check Lo-Cal for
       you on a schedule. Send your agent something like:</p>
-    <pre>Every weekday at 8am, read https://vitgruib.github.io/lo-cal/data/llms/today.txt and text me the free food on campus and any AI or startup talks, with times and links. Skip days with nothing good.</pre>
+    <pre>Every weekday at 8am, read https://ethancai858.github.io/lo-cal/data/llms/today.txt and text me the free food on campus and any AI or startup talks, with times and links. Skip days with nothing good.</pre>
     <p>Swap in the slice that fits: <code>today.txt</code>, <code>tomorrow.txt</code>,
       <code>weekend.txt</code>, or one topic like <code>topics/free-food.txt</code> and
       <code>topics/hackathons.txt</code> (the full list is in

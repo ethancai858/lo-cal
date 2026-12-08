@@ -11,7 +11,7 @@ Hi OCTO team,
 
 I'm Ethan, a Berkeley student, and I'm reaching out because I've been building something that overlaps with what you're doing with Berkeley Goggles.
 
-Lo-Cal (https://vitgruib.github.io/lo-cal/) is an open-source calendar that pulls about 2,000 upcoming Berkeley events into one place, from Luma, the campus calendar, dozens of club and department calendars, Partiful, hackathon sites, local venues, Instagram, mailing lists, and Slack. It rebuilds every 3 hours. You can filter by day, topic, area, or free food, subscribe to a topic in Google Calendar, and share any event with its own link.
+Lo-Cal (https://ethancai858.github.io/lo-cal/) is an open-source calendar that pulls about 2,000 upcoming Berkeley events into one place, from Luma, the campus calendar, dozens of club and department calendars, Partiful, hackathon sites, local venues, Instagram, mailing lists, and Slack. It rebuilds every 3 hours. You can filter by day, topic, area, or free food, subscribe to a topic in Google Calendar, and share any event with its own link.
 
 The pain point I'm tackling is that there is no unified source for events, and students must look through various sources to keep up on all the events everywhere. Club events are the biggest gap: most of them live behind CalLink's login or on Instagram, so even students who want to find them often can't.
 
@@ -22,5 +22,5 @@ That's why I'm writing. Goggles already has the best picture of Berkeley's clubs
 Happy to meet if that's easier. Thanks for reading!
 
 Ethan
-https://vitgruib.github.io/lo-cal/
-https://github.com/vitgruib/lo-cal
+https://ethancai858.github.io/lo-cal/
+https://github.com/ethancai858/lo-cal

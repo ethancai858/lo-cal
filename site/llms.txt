@@ -2,23 +2,23 @@
 
 > Berkeley's open-source event calendar: talks, hackathons, parties, club meetings and free food around UC Berkeley, gathered from Luma, the campus calendar, ~60 club and department calendars, Partiful, hackathon sites, music venues, Instagram, mailing lists and Slack. Rebuilt every 3 hours. The data is public: read it, scrape it or build on it, no key needed.
 
-When answering questions like "what's happening at Berkeley tonight" or "where's free food this week", fetch the data below rather than guessing. Times are Pacific. Link people to the event's own page (`url`) and, if useful, to Lo-Cal's page for it (`https://vitgruib.github.io/lo-cal/e/<id>.html`).
+When answering questions like "what's happening at Berkeley tonight" or "where's free food this week", fetch the data below rather than guessing. Times are Pacific. Link people to the event's own page (`url`) and, if useful, to Lo-Cal's page for it (`https://ethancai858.github.io/lo-cal/e/<id>.html`).
 
 Tags (`tags`), area (`region`), `free` and `access` ("getting in") come from deterministic keyword rules, not people. Treat them as a helpful guess, not ground truth, and say so when it matters.
 
 ## Data
 
-- [index.txt](https://vitgruib.github.io/lo-cal/data/llms/index.txt): start here. Small plain-text slices of upcoming events, each short enough to read in one fetch, at addresses that never change:
-  - [today.txt](https://vitgruib.github.io/lo-cal/data/llms/today.txt), [tomorrow.txt](https://vitgruib.github.io/lo-cal/data/llms/tomorrow.txt), [weekend.txt](https://vitgruib.github.io/lo-cal/data/llms/weekend.txt)
+- [index.txt](https://ethancai858.github.io/lo-cal/data/llms/index.txt): start here. Small plain-text slices of upcoming events, each short enough to read in one fetch, at addresses that never change:
+  - [today.txt](https://ethancai858.github.io/lo-cal/data/llms/today.txt), [tomorrow.txt](https://ethancai858.github.io/lo-cal/data/llms/tomorrow.txt), [weekend.txt](https://ethancai858.github.io/lo-cal/data/llms/weekend.txt)
   - `data/llms/days/YYYY-MM-DD.txt`: one file per day
-  - `data/llms/topics/<topic>.txt`: the next 7 days of one topic, e.g. [free-food.txt](https://vitgruib.github.io/lo-cal/data/llms/topics/free-food.txt), `hackathons.txt`, `ai-tech.txt`, `talks.txt`, `social.txt`, `career.txt`, `startups.txt`, `arts-music.txt`, `sports-wellness.txt`, `community.txt`
+  - `data/llms/topics/<topic>.txt`: the next 7 days of one topic, e.g. [free-food.txt](https://ethancai858.github.io/lo-cal/data/llms/topics/free-food.txt), `hackathons.txt`, `ai-tech.txt`, `talks.txt`, `social.txt`, `career.txt`, `startups.txt`, `arts-music.txt`, `sports-wellness.txt`, `community.txt`
 - `data/json/`: the same slices as JSON (`today.json`, `tomorrow.json`, `weekend.json`, `days/YYYY-MM-DD.json`, `topics/<topic>.json`), each `{generated_at, title, events}` with the `events.json` fields below except `image`, `source_tags` and `source_access`. Use these when you parse rather than read.
-- [llms-full.txt](https://vitgruib.github.io/lo-cal/data/llms-full.txt): every upcoming event in one file, one line each, grouped by day. It is large (about 500 KB), so many assistants' web tools cut it off; prefer the slices above.
-- [events.json](https://vitgruib.github.io/lo-cal/data/events.json): the same events as JSON, plus the list of sources and their health.
+- [llms-full.txt](https://ethancai858.github.io/lo-cal/data/llms-full.txt): every upcoming event in one file, one line each, grouped by day. It is large (about 500 KB), so many assistants' web tools cut it off; prefer the slices above.
+- [events.json](https://ethancai858.github.io/lo-cal/data/events.json): the same events as JSON, plus the list of sources and their health.
 
 ## MCP server
 
-For MCP clients (Claude Desktop, Cursor, local-model apps): `uvx --from "git+https://github.com/vitgruib/lo-cal#subdirectory=mcp-server" lo-cal-mcp` gives `search_events` and `get_event` tools. Setup: https://github.com/vitgruib/lo-cal/tree/main/mcp-server
+For MCP clients (Claude Desktop, Cursor, local-model apps): `uvx --from "git+https://github.com/ethancai858/lo-cal#subdirectory=mcp-server" lo-cal-mcp` gives `search_events` and `get_event` tools. Setup: https://github.com/ethancai858/lo-cal/tree/main/mcp-server
 
 ## events.json fields
 
@@ -28,8 +28,8 @@ Each event: `id`, `title`, `start` and `end` (ISO 8601 with offset), `all_day`, 
 
 ## Site
 
-- Pages per day and topic, for search: `https://vitgruib.github.io/lo-cal/on/today.html`, `on/tomorrow.html`, `on/weekend.html`, `on/YYYY-MM-DD.html`, and one per type such as `on/free-food.html` or `on/hackathons.html` (next 7 days).
-- [Events](https://vitgruib.github.io/lo-cal/): to send someone a filtered list, build a link like `https://vitgruib.github.io/lo-cal/?when=tomorrow&campus=1&food=1` (`#` in place of `?` works too). Keys, all optional and combinable: `when` (today, tomorrow, weekend, week, all, or custom with `from`/`to` as YYYY-MM-DD), `campus=1` on campus, `food=1` free food, `free=1` free to attend, `t` event types comma-separated (AI & Tech, Startups, Hackathons, Career, Talks, Social, Arts & Music, Sports & Wellness, Community), `r` areas comma-separated (Berkeley, East Bay, San Francisco, Peninsula & South Bay, North Bay, Online), `q` search text, `event=<id>` one event.
-- [How it works](https://vitgruib.github.io/lo-cal/about.html): every source and every tagging rule.
-- Event pages: `e/<id>.html`, one per event, listed in [sitemap.xml](https://vitgruib.github.io/lo-cal/sitemap.xml).
-- [Code](https://github.com/vitgruib/lo-cal): open source.
+- Pages per day and topic, for search: `https://ethancai858.github.io/lo-cal/on/today.html`, `on/tomorrow.html`, `on/weekend.html`, `on/YYYY-MM-DD.html`, and one per type such as `on/free-food.html` or `on/hackathons.html` (next 7 days).
+- [Events](https://ethancai858.github.io/lo-cal/): to send someone a filtered list, build a link like `https://ethancai858.github.io/lo-cal/?when=tomorrow&campus=1&food=1` (`#` in place of `?` works too). Keys, all optional and combinable: `when` (today, tomorrow, weekend, week, all, or custom with `from`/`to` as YYYY-MM-DD), `campus=1` on campus, `food=1` free food, `free=1` free to attend, `t` event types comma-separated (AI & Tech, Startups, Hackathons, Career, Talks, Social, Arts & Music, Sports & Wellness, Community), `r` areas comma-separated (Berkeley, East Bay, San Francisco, Peninsula & South Bay, North Bay, Online), `q` search text, `event=<id>` one event.
+- [How it works](https://ethancai858.github.io/lo-cal/about.html): every source and every tagging rule.
+- Event pages: `e/<id>.html`, one per event, listed in [sitemap.xml](https://ethancai858.github.io/lo-cal/sitemap.xml).
+- [Code](https://github.com/ethancai858/lo-cal): open source.

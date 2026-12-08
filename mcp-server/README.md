@@ -12,12 +12,12 @@ Needs [uv](https://docs.astral.sh/uv/). Add to your client's MCP config:
   "mcpServers": {
     "lo-cal": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/vitgruib/lo-cal#subdirectory=mcp-server", "lo-cal-mcp"]
+      "args": ["--from", "git+https://github.com/ethancai858/lo-cal#subdirectory=mcp-server", "lo-cal-mcp"]
     }
   }
 }
 ```
 
-Claude Code: `claude mcp add lo-cal -- uvx --from "git+https://github.com/vitgruib/lo-cal#subdirectory=mcp-server" lo-cal-mcp`
+Claude Code: `claude mcp add lo-cal -- uvx --from "git+https://github.com/ethancai858/lo-cal#subdirectory=mcp-server" lo-cal-mcp`
 
 Tests: `cd mcp-server && uv run pytest`.

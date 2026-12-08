@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 import httpx
 from mcp.server.mcpserver import MCPServer
 
-SITE = os.environ.get("LOCAL_SITE_URL", "https://vitgruib.github.io/lo-cal/")
+SITE = os.environ.get("LOCAL_SITE_URL", "https://ethancai858.github.io/lo-cal/")
 PACIFIC = ZoneInfo("America/Los_Angeles")
 CACHE_SECONDS = 600  # the site rebuilds every 3 hours
 
